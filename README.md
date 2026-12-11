@@ -1,6 +1,6 @@
-# Google Pro Store (Ready for GitHub & Vercel)
+# Akira Google Pro Store (Ready for GitHub & Vercel)
 
-Landing page toko satu paket **Google Pro All-in-One** (Google One 2 TB, Gemini Pro, Google Flow, Antigravity Pro, NotebookLM Plus, Whisk) dengan order langsung ke WhatsApp dan dua mode tema (Putih-Biru & Hitam-Biru).
+Landing page toko satu paket **Google Pro All-in-One** (Google One 5 TB, Gemini Pro, Google Flow, Antigravity Pro, NotebookLM Plus, Whisk) dengan order langsung ke WhatsApp dan dua mode tema (Putih-Biru & Hitam-Biru).
 
 ## Cara Ganti Nomor WhatsApp & Harga
 
@@ -9,7 +9,7 @@ Buka file `src/config/store.ts`, lalu ubah bagian `STORE_CONFIG`:
 ```ts
 export const STORE_CONFIG = {
   whatsappNumber: '6281234567890', // Ganti dengan nomor WA kamu (format 628xxx, tanpa + dan 0)
-  storeName: 'GPro Store',
+  storeName: 'Akira Google Pro',
   priceOriginal: 50000,
   pricePromo: 45000,
   // ...

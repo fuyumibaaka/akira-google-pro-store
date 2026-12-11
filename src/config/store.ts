@@ -20,7 +20,7 @@ export const STORE_CONFIG = {
   // =========================================================================
   whatsappNumber: '6282248931967',
 
-  storeName: 'GPro Store',
+  storeName: 'Akira Google Pro',
   storeTagline: 'Paket Google Pro All-in-One',
   packageName: 'Paket Google Pro Lengkap',
   durationLabel: 'Aktif 6/12 Bulan Full Akses',
@@ -79,10 +79,10 @@ export const BUNDLE_ITEMS: BundleItem[] = [
   {
     id: 'google-one',
     name: 'Google One Pro 5 TB',
-    category: 'Cloud Storage 2.000 GB',
+    category: 'Cloud Storage 5.000 GB',
     tagline: 'Penyimpanan cloud lega untuk Drive, Photos, dan Gmail.',
     description:
-      'Kapasitas penyimpanan awan 5 TB (2.000 GB) yang terhubung ke seluruh ekosistem Google. Simpan video mentah, file desain, dokumen penting, dan foto resolusi asli tanpa khawatir memori penuh.',
+      'Kapasitas penyimpanan awan 5 TB (5.000 GB) yang terhubung ke seluruh ekosistem Google. Simpan video mentah, file desain, dokumen penting, dan foto resolusi asli tanpa khawatir memori penuh.',
     useCases: [
       'Backup foto & video kualitas asli otomatis di Google Photos',
       'Simpan aset video Flow, proyek kerja, dan arsip besar di Google Drive',

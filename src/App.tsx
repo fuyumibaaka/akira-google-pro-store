@@ -131,12 +131,12 @@ export default function App() {
                 <span>Satu Paket Lengkap Ekosistem Google Pro</span>
               </div>
 
-              <h1>Google Pro lengkap untuk AI, video, coding, dan cloud 2 TB.</h1>
+              <h1>Google Pro lengkap untuk AI, video, coding, dan cloud 5 TB.</h1>
 
               <p className="hero-lead">
                 Tidak perlu langganan terpisah. Dalam satu paket kamu langsung mendapat Gemini Pro,
                 Google Flow untuk bikin video &amp; animasi AI, Antigravity Pro untuk coding, Google
-                One 2 TB, NotebookLM Plus, dan Whisk.
+                One 5 TB, NotebookLM Plus, dan Whisk.
               </p>
 
               <div className="price-strip" aria-label="Harga promo paket Google Pro">
@@ -289,7 +289,7 @@ export default function App() {
                     </li>
                     <li>
                       <Check size={17} />
-                      <span>Google One Pro 2 TB (Drive, Photos, Gmail)</span>
+                      <span>Google One Pro 5 TB (Drive, Photos, Gmail)</span>
                     </li>
                     <li>
                       <Check size={17} />
