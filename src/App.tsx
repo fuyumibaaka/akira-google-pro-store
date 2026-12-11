@@ -271,7 +271,13 @@ export default function App() {
                     <span className="strike">{formatRupiah(STORE_CONFIG.priceOriginal)}</span>
                   </div>
                   <div className="pricing-duration">
-                    {STORE_CONFIG.durationLabel} — diskon 10% dari harga asli
+                    {STORE_CONFIG.durationLabel} — diskon{' '}
+                    {Math.round(
+                      ((STORE_CONFIG.priceOriginal - STORE_CONFIG.pricePromo) /
+                        STORE_CONFIG.priceOriginal) *
+                        100
+                    )}
+                    % dari harga asli
                   </div>
 
                   <ul className="pricing-checks">

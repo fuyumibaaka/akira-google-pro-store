@@ -10,8 +10,8 @@ Buka file `src/config/store.ts`, lalu ubah bagian `STORE_CONFIG`:
 export const STORE_CONFIG = {
   whatsappNumber: '6281234567890', // Ganti dengan nomor WA kamu (format 628xxx, tanpa + dan 0)
   storeName: 'Akira Google Pro',
-  priceOriginal: 50000,
-  pricePromo: 45000,
+  priceOriginal: 309000,
+  pricePromo: 50000,
   // ...
 };
 ```

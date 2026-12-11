@@ -24,8 +24,8 @@ export const STORE_CONFIG = {
   storeTagline: 'Paket Google Pro All-in-One',
   packageName: 'Paket Google Pro Lengkap',
   durationLabel: 'Aktif 6/12 Bulan Full Akses',
-  priceOriginal: 50000,
-  pricePromo: 45000,
+  priceOriginal: 309000,
+  pricePromo: 50000,
   responseTimeLabel: 'Proses cepat 5–15 menit setelah konfirmasi',
   operatingHours: '08.00 – 22.00 WIB setiap hari',
 };
@@ -146,9 +146,9 @@ export const ORDER_STEPS = [
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'Apakah semua layanan di atas benar-benar didapat dalam satu paket Rp45.000?',
+    question: 'Apakah semua layanan di atas benar-benar didapat dalam satu paket Rp50.000?',
     answer:
-      'Ya. Cukup sekali bayar Rp45.000 (dari harga normal Rp50.000), kamu langsung mendapat satu paket Google Pro yang mencakup Google One 5 TB, Gemini Pro, Google Flow untuk video/animasi, Antigravity Pro, NotebookLM Plus, dan fitur ekosistem Google AI lainnya.',
+      'Ya. Cukup sekali bayar Rp50.000 (dari harga normal Rp309.000), kamu langsung mendapat satu paket Google Pro yang mencakup Google One 5 TB, Gemini Pro, Google Flow untuk video/animasi, Antigravity Pro, NotebookLM Plus, dan fitur ekosistem Google AI lainnya.',
   },
   {
     question: 'Bagaimana proses aktivasi setelah saya order di WhatsApp?',
