@@ -13,6 +13,17 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface AccountOption {
+  id: 'own-email' | 'admin-email';
+  label: string;
+  shortLabel: string;
+  badge: string;
+  price: number;
+  description: string;
+  highlights: string[];
+  needsCustomerEmail: boolean;
+}
+
 export const STORE_CONFIG = {
   // =========================================================================
   // GANTI NOMOR WHATSAPP DI BAWAH INI DENGAN NOMOR ANDA (format 628xxxxxxxx)
@@ -26,9 +37,43 @@ export const STORE_CONFIG = {
   durationLabel: 'Aktif 6/12 Bulan Full Akses',
   priceOriginal: 309000,
   pricePromo: 50000,
+  pricePromoAdminEmail: 38000,
   responseTimeLabel: 'Proses cepat 5–15 menit setelah konfirmasi',
   operatingHours: '08.00 – 22.00 WIB setiap hari',
 };
+
+export const ACCOUNT_OPTIONS: AccountOption[] = [
+  {
+    id: 'own-email',
+    label: 'Pakai Email Pembeli Sendiri',
+    shortLabel: 'Email Sendiri',
+    badge: 'Diskon 84%',
+    price: STORE_CONFIG.pricePromo,
+    description: 'Aktivasi langsung ke akun Gmail pribadi milikmu. Data Drive & Photos tetap di akunmu.',
+    highlights: [
+      'Langsung aktif di akun Gmail pribadimu',
+      'Semua fitur Google Pro 5 TB lengkap',
+      'Garansi penuh selama masa aktif',
+    ],
+    needsCustomerEmail: true,
+  },
+  {
+    id: 'admin-email',
+    label: 'Akun Siap Pakai dari Admin',
+    shortLabel: 'Akun dari Admin',
+    badge: 'Paling Hemat · -88%',
+    price: STORE_CONFIG.pricePromoAdminEmail,
+    description:
+      'Mau lebih murah? Pakai email/akun Google Pro siap pakai yang disediakan langsung oleh admin. Fitur 100% sama lengkap, tinggal login!',
+    highlights: [
+      'Lebih hemat Rp12.000 (cuma Rp38.000 dari normal Rp309.000)',
+      'Akun Google siap pakai langsung dikirim via WhatsApp, tinggal login',
+      'Fitur 100% sama: Google One 5 TB, Gemini Pro, Flow, Antigravity Pro & NotebookLM Plus',
+      'Proses lebih cepat tanpa perlu kirim email pribadi & tetap garansi penuh',
+    ],
+    needsCustomerEmail: false,
+  },
+];
 
 export const BUNDLE_ITEMS: BundleItem[] = [
   {
@@ -146,9 +191,9 @@ export const ORDER_STEPS = [
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'Apakah semua layanan di atas benar-benar didapat dalam satu paket Rp50.000?',
+    question: 'Apa bedanya paket Rp50.000 (email sendiri) dan Rp38.000 (akun dari admin)?',
     answer:
-      'Ya. Cukup sekali bayar Rp50.000 (dari harga normal Rp309.000), kamu langsung mendapat satu paket Google Pro yang mencakup Google One 5 TB, Gemini Pro, Google Flow untuk video/animasi, Antigravity Pro, NotebookLM Plus, dan fitur ekosistem Google AI lainnya.',
+      'Semua fitur Google Pro 5 TB yang didapat 100% sama (Google One 5 TB, Gemini Pro, Google Flow, Antigravity Pro, NotebookLM Plus, dan Whisk). Bedanya hanya di akun: Rp50.000 diaktifkan langsung di Gmail pribadimu, sedangkan Rp38.000 memakai akun Google siap pakai yang disediakan langsung oleh admin — lebih hemat Rp12.000 dan tinggal login.',
   },
   {
     question: 'Bagaimana proses aktivasi setelah saya order di WhatsApp?',
@@ -185,15 +230,19 @@ export function buildWhatsAppUrl(params: {
   email: string;
   quantity: number;
   note: string;
+  optionId?: AccountOption['id'];
 }): string {
-  const { customerName, email, quantity, note } = params;
-  const total = STORE_CONFIG.pricePromo * quantity;
+  const { customerName, email, quantity, note, optionId = 'own-email' } = params;
+  const selectedOption =
+    ACCOUNT_OPTIONS.find((opt) => opt.id === optionId) ?? ACCOUNT_OPTIONS[0];
+  const total = selectedOption.price * quantity;
   const originalTotal = STORE_CONFIG.priceOriginal * quantity;
 
   const lines = [
     `Halo admin ${STORE_CONFIG.storeName}, saya mau order:`,
     '',
     `Paket: ${STORE_CONFIG.packageName}`,
+    `Opsi Akun: ${selectedOption.label} (${formatRupiah(selectedOption.price)})`,
     `Isi: Google One 5 TB, Gemini Pro, Google Flow, Antigravity Pro, NotebookLM Plus`,
     `Jumlah: ${quantity} paket`,
     `Total Promo: ${formatRupiah(total)} (Normal ${formatRupiah(originalTotal)})`,
@@ -202,7 +251,7 @@ export function buildWhatsAppUrl(params: {
   if (customerName.trim()) {
     lines.push(`Nama: ${customerName.trim()}`);
   }
-  if (email.trim()) {
+  if (selectedOption.needsCustomerEmail && email.trim()) {
     lines.push(`Email Google: ${email.trim()}`);
   }
   if (note.trim()) {

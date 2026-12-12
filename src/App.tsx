@@ -15,12 +15,14 @@ import {
   Sun,
 } from 'lucide-react';
 import {
+  ACCOUNT_OPTIONS,
   BUNDLE_ITEMS,
   FAQS,
   ORDER_STEPS,
   STORE_CONFIG,
   buildWhatsAppUrl,
   formatRupiah,
+  type AccountOption,
 } from './config/store';
 import { applyTheme, getInitialTheme, type ThemeMode } from './lib/theme';
 
@@ -44,6 +46,7 @@ function getItemIcon(id: string) {
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [activeSpotlight, setActiveSpotlight] = useState<string>(BUNDLE_ITEMS[0].id);
+  const [selectedOptionId, setSelectedOptionId] = useState<AccountOption['id']>('own-email');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const [customerName, setCustomerName] = useState('');
@@ -58,16 +61,31 @@ export default function App() {
   const currentItem =
     BUNDLE_ITEMS.find((item) => item.id === activeSpotlight) ?? BUNDLE_ITEMS[0];
 
-  const totalPromo = STORE_CONFIG.pricePromo * quantity;
+  const selectedOption =
+    ACCOUNT_OPTIONS.find((opt) => opt.id === selectedOptionId) ?? ACCOUNT_OPTIONS[0];
+
+  const totalPromo = selectedOption.price * quantity;
   const totalOriginal = STORE_CONFIG.priceOriginal * quantity;
   const discountPerUnit = STORE_CONFIG.priceOriginal - STORE_CONFIG.pricePromo;
+  const selectedDiscountPercent = Math.round(
+    ((STORE_CONFIG.priceOriginal - selectedOption.price) / STORE_CONFIG.priceOriginal) * 100
+  );
 
   const quickWaUrl = buildWhatsAppUrl({
     customerName: '',
     email: '',
     quantity: 1,
     note: '',
+    optionId: selectedOptionId,
   });
+
+  function selectAdminHematOption() {
+    setSelectedOptionId('admin-email');
+    const el = document.getElementById('pesan');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
 
   function handleOrderSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -76,6 +94,7 @@ export default function App() {
       email,
       quantity,
       note,
+      optionId: selectedOptionId,
     });
     window.open(url, '_blank', 'noopener,noreferrer');
   }
@@ -144,6 +163,24 @@ export default function App() {
                 <span className="price-old">{formatRupiah(STORE_CONFIG.priceOriginal)}</span>
                 <span className="price-save">Hemat {formatRupiah(discountPerUnit)}</span>
               </div>
+
+              <button
+                type="button"
+                className="hemat-callout"
+                onClick={selectAdminHematOption}
+              >
+                <div>
+                  <div className="hemat-callout-title">
+                    Mau lebih murah? Pakai akun siap pakai dari admin
+                  </div>
+                  <div className="hemat-callout-sub">
+                    Fitur 100% sama lengkap, tinggal login — hemat lagi Rp12.000
+                  </div>
+                </div>
+                <span className="hemat-pill">
+                  {formatRupiah(STORE_CONFIG.pricePromoAdminEmail)}
+                </span>
+              </button>
 
               <div className="hero-actions">
                 <a href="#pesan" className="btn btn-primary">
@@ -252,10 +289,10 @@ export default function App() {
         <section id="pesan" className="section">
           <div className="container">
             <div className="section-head">
-              <h2>Satu harga untuk semua fitur Google Pro</h2>
+              <h2>Pilih opsi paling hemat untuk Google Pro 5 TB</h2>
               <p>
-                Tanpa paket bertingkat yang membingungkan. Isi form singkat di samping, lalu pesanan
-                otomatis masuk ke WhatsApp admin.
+                Semua fitur Google Pro 5 TB 100% sama. Kamu bisa pakai email pribadimu sendiri
+                (Rp50.000) atau pilih akun siap pakai dari admin agar lebih hemat lagi (Rp38.000).
               </p>
             </div>
 
@@ -263,21 +300,41 @@ export default function App() {
               <div className="pricing-card">
                 <div className="google-bar" />
                 <div className="pricing-body">
-                  <div className="pricing-label">Promo Paket All-in-One</div>
+                  <div className="pricing-label">Pilih Opsi Akun</div>
+
+                  <div className="option-selector" role="radiogroup" aria-label="Pilih opsi akun">
+                    {ACCOUNT_OPTIONS.map((opt) => {
+                      const active = opt.id === selectedOptionId;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          className={`option-btn ${active ? 'active' : ''}`}
+                          onClick={() => setSelectedOptionId(opt.id)}
+                        >
+                          <span className="option-badge">{opt.badge}</span>
+                          <span className="option-name">{opt.shortLabel}</span>
+                          <span className="option-price">{formatRupiah(opt.price)}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
                   <h3>{STORE_CONFIG.packageName}</h3>
 
                   <div className="pricing-amount">
-                    <span className="big">{formatRupiah(STORE_CONFIG.pricePromo)}</span>
+                    <span className="big">{formatRupiah(selectedOption.price)}</span>
                     <span className="strike">{formatRupiah(STORE_CONFIG.priceOriginal)}</span>
                   </div>
                   <div className="pricing-duration">
-                    {STORE_CONFIG.durationLabel} — diskon{' '}
-                    {Math.round(
-                      ((STORE_CONFIG.priceOriginal - STORE_CONFIG.pricePromo) /
-                        STORE_CONFIG.priceOriginal) *
-                        100
-                    )}
-                    % dari harga asli
+                    {STORE_CONFIG.durationLabel} — diskon {selectedDiscountPercent}% dari harga asli
+                  </div>
+
+                  <div className="option-highlight-box">
+                    <div className="option-highlight-title">{selectedOption.label}</div>
+                    <div className="option-highlight-desc">{selectedOption.description}</div>
                   </div>
 
                   <ul className="pricing-checks">
@@ -312,7 +369,8 @@ export default function App() {
               <form className="form-card" onSubmit={handleOrderSubmit}>
                 <h3>Order langsung ke WhatsApp</h3>
                 <p className="form-intro">
-                  Data di bawah hanya digunakan untuk menyusun pesan order WhatsApp otomatis.
+                  Pilihan aktif: <strong>{selectedOption.label}</strong> (
+                  {formatRupiah(selectedOption.price)}/paket).
                 </p>
 
                 <div className="form-grid">
@@ -328,22 +386,30 @@ export default function App() {
                     />
                   </div>
 
-                  <div className="field">
-                    <label htmlFor="customer-email">Email Google (opsional)</label>
-                    <input
-                      id="customer-email"
-                      type="email"
-                      placeholder="nama@gmail.com (boleh dikosongkan)"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
-                  </div>
+                  {selectedOption.needsCustomerEmail ? (
+                    <div className="field">
+                      <label htmlFor="customer-email">Email Google kamu (opsional)</label>
+                      <input
+                        id="customer-email"
+                        type="email"
+                        placeholder="nama@gmail.com (boleh dikosongkan)"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                      />
+                    </div>
+                  ) : (
+                    <div className="admin-email-note">
+                      <strong>Akun siap pakai dari admin:</strong> Tidak perlu kirim email pribadi.
+                      Detail login akun Google Pro 5 TB langsung dikirim admin di WhatsApp setelah
+                      konfirmasi.
+                    </div>
+                  )}
 
                   <div className="qty-row">
                     <div>
                       <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>Jumlah paket</div>
                       <div className="summary-sub">
-                        {formatRupiah(STORE_CONFIG.pricePromo)} per paket
+                        {formatRupiah(selectedOption.price)} per paket ({selectedOption.shortLabel})
                       </div>
                     </div>
                     <div className="qty-controls">

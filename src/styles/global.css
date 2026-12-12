@@ -771,6 +771,141 @@ textarea {
   text-align: center;
 }
 
+/* Hemat Callout Banner (38k Admin Account) */
+.hemat-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px dashed var(--primary);
+  margin-bottom: 22px;
+  cursor: pointer;
+  width: 100%;
+  max-width: 520px;
+  text-align: left;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.hemat-callout:hover {
+  background: var(--surface-tint);
+}
+
+.hemat-callout-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.hemat-callout-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.hemat-pill {
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Account Option Selector */
+.option-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--primary);
+}
+
+.option-btn.active {
+  border-color: var(--primary);
+  background: var(--surface-tint);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.option-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.option-btn.active .option-badge {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+
+.option-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.option-price {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.option-highlight-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border-strong);
+  margin-bottom: 18px;
+}
+
+.option-highlight-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.option-highlight-desc {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+}
+
+.admin-email-note {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border-strong);
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+}
+
 /* Steps */
 .steps-grid {
   display: grid;
